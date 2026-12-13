@@ -1,0 +1,17 @@
+erDiagram
+  ROOMS ||--o{ BOOKINGS : contains
+  ROOMS {
+    INTEGER id PK
+    TEXT name
+    INTEGER capacity
+  }
+  BOOKINGS {
+    INTEGER id PK
+    INTEGER room_id FK
+    TEXT owner
+    TEXT title
+    TEXT date
+    TEXT start_time
+    TEXT end_time
+    TEXT cancelled_at "NULL = hiệu lực; có giá trị = giữ lịch sử"
+  }

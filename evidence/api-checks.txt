@@ -1,0 +1,8 @@
+
+> test:api
+> node scripts/check-api.mjs
+
+PASS: read-only, defaults contract, both owners, all rooms, empty, strict calendar validation
+PASS: cancellation and reschedule exclude old records, retain history, preserve exact minutes
+PASS: full list >5, ascending order, existing room/owner/create/conflict routes
+PASS: SQLite failure returns JSON 500 (temporary DB only)

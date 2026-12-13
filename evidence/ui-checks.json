@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Desktop: lịch Nam + Hà ngày 14/12, dữ liệu API thật.",
+    "Mobile 390px: không tràn ngang toàn trang.",
+    "Ngày không có lịch: vẫn giữ danh sách phòng, không còn lịch ngày trước.",
+    "Loading, API 500 và Thử lại phục hồi dữ liệu thật (lỗi được mô phỏng qua Playwright).",
+    "Đổi ngày nhanh: response ngày cũ không ghi đè ngày mới.",
+    "V2: hai CTA giữ ngày từ Tổng quan (14/12 và ngày rỗng 20/12).",
+    "V2: chọn Phòng Trúc vẫn giữ roomId=2 và ngày mặc định hôm nay.",
+    "Ba màn cũ mở được; không có JavaScript pageerror."
+  ],
+  "pageErrors": []
+}

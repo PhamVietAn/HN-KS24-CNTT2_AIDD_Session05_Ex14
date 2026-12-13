@@ -1,0 +1,14 @@
+flowchart TD
+  A[Người dùng mở Tổng quan / chọn ngày / làm mới] --> B[React: loading, hủy request cũ]
+  B --> C[GET /api/overview?date=YYYY-MM-DD]
+  C --> D{Ngày hợp lệ?}
+  D -- Không --> E[400 JSON error]
+  D -- Có --> F[SQLite SELECT rooms và bookings cùng ngày, cancelled_at IS NULL]
+  F --> G[Tính số lịch, số phòng có lịch, tổng phút; không ghi DB]
+  G --> H[200: date + summary + rooms + bookings]
+  H --> I{Request còn là ngày đang chọn?}
+  I -- Có --> J[KPI + thẻ phòng + toàn bộ bảng lịch / empty]
+  I -- Không --> K[Bỏ response cũ]
+  E --> L[UI error + Thử lại]
+  F -- Lỗi --> M[500 JSON error]
+  M --> L
